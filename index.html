@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple HTML Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      display: flex;
+      background-color: #333;
+      padding: 10px 20px;
+      align-items: center;
+    }
+
+    .navbar a, .dropdown-btn {
+      color: white;
+      padding: 14px 16px;
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 16px;
+    }
+
+    .navbar a:hover, .dropdown:hover .dropdown-btn {
+      background-color: #575757;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: white;
+      min-width: 160px;
+      z-index: 1;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .dropdown-content a {
+      color: black;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #ddd;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Main Content Blocks */
+    .content {
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .block {
+      border: 1px solid #ccc;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      border: none;
+    }
+
+    /* Graph iframe */
+    .block:nth-of-type(2) iframe {
+      min-height: 400px;
+    }
+
+    /* Dashboard iframe */
+    .block.full-width iframe {
+      min-height: 1300px;
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #333;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #575757;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <div class="navbar">
+    <a href="#">Home</a>
+    <a href="#about-us">About Us</a>
+    <div class="dropdown">
+      <button class="dropdown-btn">Risks ▾</button>
+      <div class="dropdown-content">
+        <a href="#">Government Shutdown</a>
+      </div>
+    </div>
+    <a href="#">Login</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+
+    <!-- Block 1: Image -->
+    <div class="block">
+      <h3>Risk Mitigation for Government Contractors</h3>
+      <img src="Capital.jpg" alt="Example" style="width:100%;">
+    </div>
+
+    <!-- Block 2: Graph Embed -->
+    <div class="block" style="height: 450px;">
+    <h3>Interactive Graph</h3>
+    <div style="width: 100%; height: calc(100% - 60px);">
+        <iframe
+        src="Graph_Example.html"
+        style="width: 100%; height: 100%; border: none;"
+        loading="lazy"
+        ></iframe>
+    </div>
+    </div>
+
+    <!-- Block 3: Methodology -->
+    <div class="block full-width" id="about-us">
+        <!--Header 1 -->
+        <h3>What do we do?</h3>
+        <p>
+        Our platform offers a suit of tools to help businesses track and manage exposure to government-related risk.
+        </p>
+
+        <p>
+        We address the following key questions:
+        </p>
+
+        <ol>
+        <li>What are the odds of an event occurring?</li>
+        <li>Are there any risks on the horizon I should be aware of?</li>
+        <li>How much revenue could I potentially lose in the event of a shutdown, border closing, etc.?</li>
+        <li>How can I shield my business from potential lost revenue?</li>
+        </ol>
+
+        <p>
+        Our solution helps business leadership prepare, monitor, and efficiently act in the event of an adverse event. 
+        </p>
+
+        <p>
+        We help quantify these risks - estimating both the likelihood of an event occurring and the potential liability you face.
+        </p>
+    
+        <!--Header 2-->
+        <h3> How do we do it?</h3>
+        <p>
+        Our team monitors media, news, and government sources to identify upcoming risk to your business. We use our analytical expertise to measure these risk, ensuring your business is aware of potential disruptions.
+        From there, we consider your businesses unique financial position and, if needed, construct a hedging portfolio which aligns with your budget and desired payout.
+        </p>
+
+        <p>
+        Our software considers multiple sources of liquidity, leverages AI models to optimize position size, and handles all position management. 
+        We use embedded leverage to magnify payout whilst keeping costs low for the user.
+        </p>
+
+    </div>
+
+    <!-- Block 4: Dashboard -->
+    <div class="block full-width">
+        <h3>Historical Figures</h3>
+        <div>
+             <iframe 
+                id="dashboardFrame"
+                src="dashboard.html" 
+                width="100%" 
+                height="1200"
+                style="border: none; border-radius: 8px;"
+            ></iframe>
+        </div>
+    </div>
+
+    <!-- Block 5: What do we offer? -->
+    <div class="block full-width" id="about-us">
+      <h3>What services do we offer?</h3>
+        <p>
+        How do we help your business avoid risk?
+        </p>
+
+        <ol>
+        <li>24/7 access to accredited financial professionals, versed in our software and government risks</li>
+        <li>Constant monitoring of upcoming events / votes and potential risks</li>
+        <li>Notifications, informing you of upcoming risks, events, votes, etc.</li>
+        <li>Seamless integration to existing savings accounts and financial holdings</li>
+        </ol>
+
+        <p>
+        We offer a way to quantify these risks — estimating both the likelihood of such events occurring and the potential liability you face.
+        </p>
+
+        <p>
+        Then, we apply our financial experise to construct a hedging portfolio which aligns with your budget and desired payout.
+        </p>
+
+        <p>
+        Our software considers multiple sources of liquidity, leverages AI models to optimize position size, and handles all position management. 
+        We use embedded leverage to magnify payout whilst keeping costs low for the user.
+        </p>
+
+    </div>
+
+    <!-- Block 6: About Us -->
+    <div class="block full-width" id="about-us">
+      <h3>About Us</h3>
+      <p>
+        Welcome to our organization. We are committed to providing insightful analysis and tools
+        to help businesses understand and hedge important economic and governmental risks. Our mission is to
+        help businesses better plan for government shutdowns, border closures, tariffs, and unfavorable legislature.
+      </p>
+    </div>
+
+    <!-- Block 7: Contact Form -->
+    <div class="block full-width">
+      <h3>Contact Us</h3>
+      <form>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" placeholder="Your name">
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Your email">
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="5" placeholder="Your message"></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+  </div>
+
+  
+
+</body>
+</html>
